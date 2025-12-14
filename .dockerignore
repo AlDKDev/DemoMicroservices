@@ -1,0 +1,36 @@
+# ❌ Maven build output - Evitamos que Docker copie builds antiguos
+target/
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# ❌ Archivos propios de IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.project
+.classpath
+.settings/
+
+# ❌ Logs
+*.log
+
+# ❌ Archivos temporales del sistema
+.DS_Store
+Thumbs.db
+
+# ❌ Repositorio Git - Evita subir todo el repo
+.git
+.gitignore
+
+# ❌ Archivos de compilación / empaquetado - Forzamos a que el JAR se genere dentro de la imagen
+*.jar
+*.war
+
+# ❌ Docker files generados automáticamente
+docker-compose.override.yml
+docker-compose.dev.yml
+
+# ❌ Cache
+.mvn/

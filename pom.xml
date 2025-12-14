@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <!--
+     ╔═══════════════════════════════════════════════════════════════════════╗
+     ║ 1. MODEL VERSION                                                      ║
+     ╚═══════════════════════════════════════════════════════════════════════╝
+     La versión del modelo POM de Maven que estamos usando.
+     -->
+    <modelVersion> 4.0.0 </modelVersion>
+
+    <!--
+    ╔═══════════════════════════════════════════════════════════════════════╗
+    ║ 2. PARENT - HERENCIA DE SPRING BOOT                                   ║
+    ╚═══════════════════════════════════════════════════════════════════════╝
+    Hace que nuestro proyecto HEREDE de Spring Boot Starter Parent.
+    Es como decir: "Mi proyecto es HIJO de Spring Boot"
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.5.8</version>
+        <relativePath/>
+    </parent>
+
+    <!--
+    ╔═══════════════════════════════════════════════════════════════════════╗
+    ║ 3. COORDENADAS MAVEN - IDENTIDAD DEL PROYECTO                         ║
+    ╚═══════════════════════════════════════════════════════════════════════╝
+    Es como una dirección GPS para tu proyecto en el mundo Maven.
+    -->
+    <groupId>net.demo</groupId>
+    <artifactId>microservices</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+
+    <name>Microservices Demo</name>
+    <description>
+        Sistema de microservicios con monitoreo completo.
+        Spring Boot + Spring Cloud + Docker + Observabilidad
+    </description>
+
+    <!--
+    ╔═══════════════════════════════════════════════════════════════════════╗
+    ║ 4. MÓDULOS - ESTRUCTURA MULTI-MÓDULO                                  ║
+    ╚═══════════════════════════════════════════════════════════════════════╝
+    Sub-proyectos que forman parte de este proyecto padre.
+    Cada módulo es un directorio con su propio pom.xml
+    -->
+    <modules>
+    </modules>
+
+    <!--
+    ╔═══════════════════════════════════════════════════════════════════════╗
+    ║ 5. PROPIEDADES - VARIABLES DEL PROYECTO                               ║
+    ╚═══════════════════════════════════════════════════════════════════════╝
+    Variables que se pueden referenciar en todo el POM usando ${nombre}
+    -->
+    <properties>
+        <java.version>21</java.version>
+        <postgresql.version>42.7.8</postgresql.version>
+        <lombok.version>1.18.42</lombok.version>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <!--
+    ╔═══════════════════════════════════════════════════════════════════════╗
+    ║ 6. DEPENDENCY MANAGEMENT - GESTIÓN DE DEPENDENCIAS                    ║
+    ╚═══════════════════════════════════════════════════════════════════════╝
+    Define VERSIONES de dependencias SIN incluirlas directamente.
+    -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.postgresql</groupId>
+                <artifactId>postgresql</artifactId>
+                <version>${postgresql.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok</artifactId>
+                <version>${lombok.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <!--
+    ╔═══════════════════════════════════════════════════════════════════════╗
+    ║ 7. BUILD - CONFIGURACIÓN DE CONSTRUCCIÓN                              ║
+    ╚═══════════════════════════════════════════════════════════════════════╝
+    Configura cómo Maven construye (compila y empaqueta) el proyecto
+    -->
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-maven-plugin</artifactId>
+                    <configuration>
+                        <excludes>
+                            <exclude>
+                                <groupId>org.projectlombok</groupId>
+                                <artifactId>lombok</artifactId>
+                            </exclude>
+                        </excludes>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+
+</project>
