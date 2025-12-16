@@ -1,0 +1,50 @@
+# ==========================================
+# EUREKA SERVER - LOCAL CONFIGURATION
+# ==========================================
+server:
+  port: 8761
+
+spring:
+  application:
+    name: eureka-server
+
+# ==========================================
+# Eureka Server Configuration
+# ==========================================
+eureka:
+  instance:
+    hostname: localhost
+    prefer-ip-address: false
+
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+    service-url:
+      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/
+  server:
+    wait-time-in-ms-when-sync-empty: 0
+    enable-self-preservation: false
+    eviction-interval-timer-in-ms: 4000
+
+# ==========================================
+# Actuator
+# ==========================================
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+# ==========================================
+# Logging
+# ==========================================
+logging:
+  level:
+    root: info
+    com.netflix.eureka: info
+    com.netflix.discovery: info
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"

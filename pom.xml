@@ -49,6 +49,7 @@
     Cada módulo es un directorio con su propio pom.xml
     -->
     <modules>
+        <module>eureka-server</module>
     </modules>
 
     <!--
@@ -59,8 +60,12 @@
     -->
     <properties>
         <java.version>21</java.version>
+
+        <spring-cloud.version>2025.0.0</spring-cloud.version>
+
         <postgresql.version>42.7.8</postgresql.version>
         <lombok.version>1.18.42</lombok.version>
+
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -85,6 +90,16 @@
                 <artifactId>lombok</artifactId>
                 <version>${lombok.version}</version>
             </dependency>
+
+            <!-- Spring Cloud BOM -->
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <version>${spring-cloud.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <!-- FIN -->
         </dependencies>
     </dependencyManagement>
 
